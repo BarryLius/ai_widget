@@ -1,0 +1,6 @@
+{
+  "id": "focus", "version": "1.0.0", "name": "今日专注",
+  "apiVersion": 1, "entry": "index.js",
+  "width": 356, "scale": 0.85, "refreshSeconds": 900,
+  "sources": [], "actions": []
+}

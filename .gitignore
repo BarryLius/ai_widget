@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+.DS_Store
+__pycache__/
+*.pyc
+*.xcuserstate
+xcuserdata/
+*.local.json
+.usage-cache*.json
+history.json
+
+dist/

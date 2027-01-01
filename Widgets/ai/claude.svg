@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 28 28">
+<circle cx="14" cy="14" r="14" fill="#D97757"/>
+<line x1="14" y1="11.6" x2="14" y2="5" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="15.297537961893434" y1="11.980991521205166" x2="18.86576735710038" y2="6.42871820451937" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="16.183116788850846" y1="13.003003968795472" x2="22.186687958190667" y2="10.261264882983022" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="16.375571460514237" y1="14.341555611855885" x2="22.908392976928397" y2="15.280833544459565" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="15.813798978450219" y1="15.571665761468685" x2="20.801746169188323" y2="19.893746605507566" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="14.676158136419431" y1="16.302783136674794" x2="16.53559301157287" y2="22.635436762530475" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="13.323841863580569" y1="16.302783136674794" x2="11.464406988427136" y2="22.635436762530478" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="12.186201021549781" y1="15.571665761468685" x2="7.198253830811677" y2="19.893746605507566" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="11.624428539485763" y1="14.341555611855885" x2="5.091607023071607" y2="15.280833544459567" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="11.816883211149158" y1="13.003003968795472" x2="5.813312041809336" y2="10.261264882983017" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<line x1="12.702462038106564" y1="11.980991521205166" x2="9.134232642899615" y2="6.428718204519373" stroke="#F2EDE2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="14" cy="14" r="2" fill="#F2EDE2"/>
+</svg>

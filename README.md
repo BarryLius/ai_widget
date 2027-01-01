@@ -1,44 +1,65 @@
 # AIWidget
 
-用 Swift、AppKit 和 JavaScriptCore 实现的 macOS 菜单栏应用。AI Usage、Traffic Usage 和示例组件均由外部 JS 描述，窗口、按钮、进度条和图表由 AppKit 与 Core Graphics 绘制。不需要 Übersicht 或常驻 Node 服务。
+**简体中文** · [English](README.en.md)
 
-<p>
-  <img src="Docs/Screenshots/AI.png" width="303" alt="AI Usage 热力图，示例数据">
-  <img src="Docs/Screenshots/Traffic.png" width="303" alt="Traffic Usage 柱状图，示例数据">
-</p>
+AIWidget 是一款 macOS 菜单栏应用，在桌面上显示 AI 订阅额度和网络流量。两组组件可以独立摆放，随系统切换浅色和深色外观。
 
-## 本机运行
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="Docs/Screenshots/AI-dark.png">
+        <img src="Docs/Screenshots/AI.png" width="303" alt="AI Usage 的额度进度条和每日 token 热力图">
+      </picture>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="Docs/Screenshots/Traffic-dark.png">
+        <img src="Docs/Screenshots/Traffic.png" width="303" alt="Traffic Usage 的流量余量和近 30 天柱状图">
+      </picture>
+    </td>
+  </tr>
+</table>
 
-从源码运行时，先按下方[开发与验证](#开发与验证)构建，再打开 `.build/AIWidget.app`。应用仅显示菜单栏图标。初次启动将内置 JS 复制到 `~/Library/Application Support/AIWidget/Widgets/`，已有文件保留。菜单中的“打开组件目录…”可直接定位到可编辑副本。
+## 功能
 
-- 拖动标题或卡片空白处移动窗口。状态按组件、实例和卡片保存。横拖图表查看更早的日期，悬停显示当天的读数和模型明细。
-- 点击每日趋势行展开或折叠。流量卡可切换近 30 天、账期和 365 天热力图。配额 0% 有明确数字，空缺显示破折号。过期卡片标有时间或警告。
-- 右上角红色圆钮刷新当前组件，采集中可取消。默认每 15 分钟采集一次，30 秒更新相对时间。隐藏组件会停掉该组件的采集。
-- 菜单可切换点击穿透、临时置顶、移到当前屏幕和恢复旧版布局。旧应用仍运行时，首次启动尽量避开旧组件，保留原有展开偏好。
-- Claude 默认读取 `~/Downloads/claude_useage/claude_code_account.json`。独立运行时需由用户在 macOS 授权框允许访问“下载”文件夹。等待超过 15 秒时，其余数据照常显示，允许后点 AI Usage 刷新。也可以在私有配置里指定另一份有权限读取的快照。
-- Codex 统计使用本机缓存的 ccusage 20.1.8，采集时会短暂启动 Node。没有匹配版本时不静默下载。Gemini 可在本地配置中关闭。
+- **AI Usage** 显示 Claude Code、Codex 和可选的 Gemini 用量。查看会话和每周额度、重置倒计时，以及各模型每天的 token 用量。数据源提供费用时，还可查看费用估算。
+- **Traffic Usage** 显示 JustMySocket、BandwagonHost 和 EqualDCDN 的已用流量、剩余额度与重置日期。可切换近 30 天、当前账期和 365 天热力图。
+- **交互图表** 点击“每日趋势”或“每日用量”展开图表。横向拖动查看历史，悬停查看当天明细。应用会记住每张卡片的展开状态和图表模式。
+- **桌面布局** 拖动标题或卡片空白处移动组件。通过菜单栏开启点击穿透、临时置顶，或将组件移到当前屏幕。
+- **自动刷新** 每 15 分钟采集一次，每 30 秒更新倒计时。点右上角红色按钮可单独刷新，采集中可取消。缺失数据用破折号表示，过期数据会标出时间或警告。
 
-## 开发与验证
+## 快速开始
 
-在项目根目录执行。需要带 macOS SDK 的 Swift 工具链、Python 3 和 Node。SwiftPM 不需要下载第三方包。部署目标设为 macOS 14，实际验证环境为 Apple Silicon 上的 macOS 27.3.1。应用使用本地临时签名，未进行分发公证。
+需要 macOS 14 或更高版本及包含 macOS SDK 的 Swift 工具链。采集器使用 Python 3，Codex 统计和 JavaScript 测试需要 Node.js。
+
+在项目根目录构建应用并用示例数据预览。示例模式使用独立的 `Preview` 目录，不启动采集器。
 
 ```sh
 ./Scripts/build.sh
-open .build/AIWidget.app
-
-# 使用脱敏数据和独立的 Preview 目录，不运行采集器
 open -n .build/AIWidget.app --args --sample
+```
 
-# 并行运行 Swift、Python、Node 测试
+配置好数据源后，执行 `open .build/AIWidget.app` 启动正常模式。应用使用本地临时签名，未进行分发公证。启动后可从菜单栏管理组件。
+
+## 数据源
+
+配置和历史记录保存在 `~/Library/Application Support/AIWidget/`，以下相对路径均以该目录为起点。请勿把凭据或使用记录提交到仓库。
+
+- **Claude Code** 默认读取 `~/Downloads/claude_useage/claude_code_account.json`。允许应用访问“下载”文件夹后刷新即可。也可在 `Data/ai/config.local.json` 中设置 `claude.account_file` 指向其他快照。
+- **Codex** 从本机会话读取订阅额度，使用本地安装或缓存的 `ccusage` 20.1.8 统计 token 和费用。缺少对应版本时不会自动下载。
+- **Gemini** 读取本机 Antigravity 或 Gemini CLI 的用量记录。在 `Data/ai/config.local.json` 中设置 `{"gemini":{"enabled":false}}` 可隐藏该卡片。
+- **网络流量** 在 `Data/traffic/config.local.json` 中填写 JustMySocket 的用量查询地址（`justmysocket.url`）、BandwagonHost 的接口凭据（`bandwagonhost.veid` 和 `bandwagonhost.api_key`）以及 EqualDCDN 的会话 Cookie（`equaldcdn.cookie`）。
+
+## 自定义组件
+
+应用使用 Swift、AppKit 和 Core Graphics 绘制界面，通过 JavaScriptCore 运行组件脚本。首次启动会将[内置组件](Widgets/)复制到 `~/Library/Application Support/AIWidget/Widgets/`，保留已有文件。
+
+在菜单栏选择“添加示例组件”，再点“打开组件目录…”。编辑“今日专注”的 [focus/index.js](Examples/focus/index.js)，保存即可更新配色、布局和按钮行为。详见 [JavaScript 组件接口](Docs/WidgetAPI.md)。
+
+## 测试
+
+```sh
 ./Scripts/test.sh
 ./Scripts/test.sh -c release
 ```
-
-应用包和本机采样日志不随源码发布。打开新构建前先退出同模式的旧进程。内置组件的源码模板在 `Widgets/`。开发时编辑菜单打开的目录即可热更新，重新编译不会覆盖用户修改的 JS。
-
-从 Übersicht 迁移时，先按下列说明导入快照。正式同步与回退默认只预演。全新安装可以直接配置本机采集器，也可以使用示例模式。
-
-- [采集、切换及回退](Docs/Collectors.md)
-- [JavaScript 组件接口](Docs/WidgetAPI.md)
-- [迁移与实测记录](Docs/Validation.md)
-- [本机性能采样方法](Docs/Validation.md#复核入口)
